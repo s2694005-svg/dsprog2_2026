@@ -146,6 +146,34 @@ class CalculatorApp(ft.Container):
                     self.format_number(abs(float(self.result.value)))
                 )
 
+        elif data == "√":
+            num = float(self.result.value)
+            if num < 0:
+                self.result.value = "Error"
+            else:
+                self.result.value = str(self.format_number(math.sqrt(num)))
+
+        elif data == "x^2":
+            num = float(self.result.value)
+            self.result.value = str(self.format_number(num ** 2))
+
+        elif data == "x^y":
+            self.operand1 = float(self.result.value)
+            self.operator = "**"
+            self.new_operand = True
+
+        elif data == "sin":
+            num = math.radians(float(self.result.value))
+            self.result.value = str(self.format_number(math.sin(num)))
+
+        elif data == "cos":
+            num = math.radians(float(self.result.value))
+            self.result.value = str(self.format_number(math.cos(num)))
+
+        elif data == "tan":
+            num = math.radians(float(self.result.value))
+            self.result.value = str(self.format_number(math.tan(num)))
+
         self.update()
 
     def format_number(self, num):
@@ -169,6 +197,9 @@ class CalculatorApp(ft.Container):
                 return "Error"
             else:
                 return self.format_number(operand1 / operand2)
+
+        elif operator == "**":
+            return self.format_number(operand1 ** operand2)
 
     def reset(self):
         self.operator = "+"
