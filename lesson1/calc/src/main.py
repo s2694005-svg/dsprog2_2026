@@ -38,20 +38,15 @@ class CalculatorApp(ft.Container):
         self.padding = 20
         self.result = ft.Text(value="0", color=ft.Colors.WHITE, size=20)
 
-        self.content = ft.Column(
+        self.scientific_mode = False
+
+        self.mode_button = ActionButton(
+            content="化学計算モード",
+            on_click=self.toggle_mode
+        )
+
+        self.scientific_panel = ft.Column(
             controls=[
-                ft.Row(
-                    controls=[self.result],
-                    alignment=ft.MainAxisAlignment.END,
-                ),
-                ft.Row(
-                    controls=[
-                        ExtraActionButton(content="AC", on_click=self.button_clicked),
-                        ExtraActionButton(content="+/-", on_click=self.button_clicked),
-                        ExtraActionButton(content="%", on_click=self.button_clicked),
-                        ActionButton(content="/", on_click=self.button_clicked),
-                    ]
-                ),
                 ft.Row(
                     controls=[
                         ExtraActionButton(content="√", on_click=self.button_clicked),
@@ -64,6 +59,27 @@ class CalculatorApp(ft.Container):
                         ExtraActionButton(content="sin", on_click=self.button_clicked),
                         ExtraActionButton(content="cos", on_click=self.button_clicked),
                         ExtraActionButton(content="tan", on_click=self.button_clicked),
+                    ]
+                ),
+            ],
+            visible=False,
+        )
+
+        self.content = ft.Column(
+            controls=[
+                self.mode_button,
+                self.scientific_panel,
+                
+                ft.Row(
+                    controls=[self.result],
+                    alignment=ft.MainAxisAlignment.END,
+                ),
+                ft.Row(
+                    controls=[
+                        ExtraActionButton(content="AC", on_click=self.button_clicked),
+                        ExtraActionButton(content="+/-", on_click=self.button_clicked),
+                        ExtraActionButton(content="%", on_click=self.button_clicked),
+                        ActionButton(content="/", on_click=self.button_clicked),
                     ]
                 ),
                 ft.Row(
@@ -101,6 +117,18 @@ class CalculatorApp(ft.Container):
                 ),
             ]
         )
+
+    def toggle_mode(self, e):
+        self.scientific_mode = not self.scientific_mode
+
+        self.scientific_panel.visible = self.scientific_mode
+
+        if self.scientific_mode:
+            self.mode_button.content = "基本モード"
+        else:
+            self.mode_button.content = "化学計算モード"
+
+        self.update()
 
     def button_clicked(self, e):
         data = e.control.content
